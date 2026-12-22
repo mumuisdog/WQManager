@@ -63,6 +63,7 @@ NSString *WQMBackupTimestampText(NSDate *date)
 BOOL WQMBackupIsSafety(WQMBackupRecord *backup)
 {
     return [backup.reason isEqualToString:@"恢复前自动安全备份"] ||
+           [backup.reason isEqualToString:@"回復前自動安全備份"] ||
            [backup.reason isEqualToString:@"Automatic safety backup before restore"] ||
            [backup.scopeCode isEqualToString:@"safety"];
 }

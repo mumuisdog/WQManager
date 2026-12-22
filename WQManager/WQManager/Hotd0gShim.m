@@ -30,6 +30,7 @@
 #import "Hotd0gShim.h"
 #import "WQAccess.h"           // wq_log
 #import "WQAccessSafety.h"     // WQSiriClientBundleID
+#import "WQMLanguageManager.h"
 #import <objc/message.h>
 #import <TargetConditionals.h>
 #import <dlfcn.h>
@@ -965,7 +966,7 @@ static BOOL wq_hd_carrier_search(NSData **outBM, NSString **outBlob)
     gHDCarrierSearchFailed = !ok;
     [lock unlock];
     if (!ok) {
-        NSString *reason = @"没有可用的 FileProvider 载体；请在“文件”App 的“我的 iPhone”里选择一个文件夹（hotd0g Local Setup）";
+        NSString *reason = WQML(@"HOTDOG_NO_CARRIER", @"没有可用的 FileProvider 载体；请在“文件”App 的“我的 iPhone”里选择一个文件夹（hotd0g Local Setup）");
         wq_log(@"hotdog: %@", reason);
         wq_hd_set_status(reason);
     } else if (outBM && outBlob) {
@@ -1161,11 +1162,11 @@ static NSString *wq_hd_identity_check(void)
                         : signing.length ? @"the signing identifier" : @"neither application-identifier nor signing identifier",
            installed, record == 1 ? @"yes" : record == 0 ? @"no" : @"unknown");
     if (!seen.length)
-        return @"Siri Shortcuts 服务（hotd0g 经它访问）只响应能识别身份的应用，但 HDManager 的签名里既没有 application-identifier，也没有 signing identifier。请换一种工具重新签名。";
+        return WQML(@"HOTDOG_NO_IDENTITY", @"Siri Shortcuts 服务（hotd0g 经它访问）只响应能识别身份的应用，但 HDManager 的签名里既没有 application-identifier，也没有 signing identifier。请换一种工具重新签名。");
     if (installed.length && ![seen isEqualToString:installed] && WQSiriIDLooksLikeSignulous(seen))
-        return [NSString stringWithFormat:@"Siri Shortcuts 服务只响应已安装的应用。签名里的身份是 \"%@\"，但 HDManager 安装后的 bundle id 是 \"%@\"。请让签名工具把两者保持一致。", seen, installed];
+        return [NSString stringWithFormat:WQML(@"HOTDOG_SIGNED_AS_OTHER", @"Siri Shortcuts 服务只响应已安装的应用。签名里的身份是 \"%@\"，但 HDManager 安装后的 bundle id 是 \"%@\"。请让签名工具把两者保持一致。"), seen, installed];
     if (installed.length && ![seen isEqualToString:installed])
-        return [NSString stringWithFormat:@"Siri Shortcuts 服务只响应已安装的应用。它按签名把 HDManager 识别为 \"%@\"，但实际安装的 bundle id 是 \"%@\"。请重新签名，让 application-identifier 与 bundle id 保持一致。", seen, installed];
+        return [NSString stringWithFormat:WQML(@"HOTDOG_IDENTIFIED_AS_OTHER", @"Siri Shortcuts 服务只响应已安装的应用。它按签名把 HDManager 识别为 \"%@\"，但实际安装的 bundle id 是 \"%@\"。请重新签名，让 application-identifier 与 bundle id 保持一致。"), seen, installed];
     // iOS 16 and 17 need the entitlement (iPadOS 17.7.11 cut off an install
     // without one and answered the .tipa); iOS 27.0.1 falls back to the
     // signing identifier; 18 and 26 are untested, and TrollStore Lite runs
@@ -1174,9 +1175,9 @@ static NSString *wq_hd_identity_check(void)
     // on any version (TrollStore keeps the IPA's entitlements, and the
     // release IPA has none: entitlements.plist stays portable).
     if (!appID.length)
-        return @"Siri Shortcuts 服务切断了连接，而这份安装的签名没有 application-identifier（至少 iOS 16/17 需要它）。请用带正确 application-identifier 的签名重新安装。";
+        return WQML(@"HOTDOG_NO_APPLICATION_IDENTIFIER", @"Siri Shortcuts 服务切断了连接，而这份安装的签名没有 application-identifier（至少 iOS 16/17 需要它）。请用带正确 application-identifier 的签名重新安装。");
     if (record == 0)
-        return [NSString stringWithFormat:@"Siri Shortcuts 服务只响应 iOS 已注册的应用，但系统里还没有 HDManager (%@) 的记录。请重启设备。", seen];
+        return [NSString stringWithFormat:WQML(@"HOTDOG_NOT_REGISTERED", @"Siri Shortcuts 服务只响应 iOS 已注册的应用，但系统里还没有 HDManager (%@) 的记录。请重启设备。"), seen];
     return nil;
 }
 
@@ -1901,7 +1902,7 @@ int64_t wq_hotdog_token(NSString *path)
         [lock lock];
         NSUInteger count = ++failedWithoutCarrier;
         [lock unlock];
-        wq_hd_set_status(@"没有可用的 FileProvider 载体，且当前 iOS 版本拒绝普通书签路径；请在“文件”App 的“我的 iPhone”里选择一个文件夹（hotd0g Local Setup）");
+        wq_hd_set_status(WQML(@"HOTDOG_NO_CARRIER_BOOKMARK", @"没有可用的 FileProvider 载体，且当前 iOS 版本拒绝普通书签路径；请在“文件”App 的“我的 iPhone”里选择一个文件夹（hotd0g Local Setup）"));
         if (count == 1) wq_log(@"hotdog: %@", detail);
         else if (count % 500 == 0) wq_log(@"hotdog: %lu grants failed without a carrier (latest %@)", (unsigned long)count, canonical);
         return -4;

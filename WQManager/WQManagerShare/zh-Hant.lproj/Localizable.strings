@@ -1,0 +1,7 @@
+"SHARE_TITLE" = "{APP}";
+"SHARE_STARTING" = "正在準備輸入到 {APP}⋯";
+"SHARE_NO_FILE" = "找不到可輸入的 .wqbackup 檔案。";
+"SHARE_OPENING" = "已儲存。正在打開 {APP}⋯";
+"SHARE_SAVED" = "已儲存。如果 {APP} 未打開，請回到其「備份」標籤頁繼續輸入。";
+"SHARE_MANUAL_OPENING" = "App Group 無法使用。正在打開手動輸入⋯";
+"SHARE_MANUAL" = "App Group 無法使用。請打開 {APP} →「備份」→「輸入」來手動加入檔案。";

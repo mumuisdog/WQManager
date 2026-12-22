@@ -235,7 +235,7 @@ your GitHub theme: light or dark.
 
 ### Interface
 
-- Chinese (Simplified) and English, switchable in Settings.
+- Chinese (Simplified and Traditional) and English, switchable in Settings.
 - Light, high-contrast, large-type-friendly layout with Dynamic Type support.
 - Legal gate, safety documentation and third-party credits built in.
 
@@ -587,7 +587,7 @@ WQManager/
     WQMHistoryViewController.m   grouped operation history
     WQMSettingsViewController.m  settings, licenses, credits
     WQMCreditsViewController.m   third-party credits with avatars
-    Base.lproj/, zh-Hans.lproj/, en.lproj/   storyboard + strings
+    Base.lproj/, zh-Hans.lproj/, zh-Hant.lproj/, en.lproj/   storyboard + strings
     HD/                          HD Manager only: Info.plist, entitlements, documents, images
   WQManagerShare/                share extension (.wqbackup inbox)
 tests/run_tests.sh               portable C/Objective-C safety tests

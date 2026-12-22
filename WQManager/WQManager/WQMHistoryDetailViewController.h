@@ -37,7 +37,7 @@ typedef NS_ENUM(NSInteger, WQMHistoryDetailAction) {
 NS_INLINE BOOL WQMHistoryDetailErrorMentionsAccess(NSString * _Nullable errorMessage)
 {
     if (!errorMessage.length) return NO;
-    for (NSString *word in @[@"访问", @"权限", @"受限"]) {
+    for (NSString *word in @[@"访问", @"权限", @"受限", @"取用"]) {
         if ([errorMessage rangeOfString:word].location != NSNotFound) return YES;
     }
     NSString *lowercase = errorMessage.lowercaseString;

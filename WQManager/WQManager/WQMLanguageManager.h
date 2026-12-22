@@ -12,9 +12,16 @@ extern NSNotificationName const WQMLanguageDidChangeNotification;
 @property (nonatomic, strong, readonly) NSLocale *locale;
 
 + (NSString *)simplifiedChinese;
++ (NSString *)traditionalChinese;
 + (NSString *)english;
 
 - (void)setLanguageCode:(NSString *)languageCode;
+/// What the welcome screen switches to: English from Chinese, and from English
+/// the Chinese used last (or, before any choice, the one the system prefers).
+- (NSString *)alternateLanguageCode;
+/// The name of a bundled document in the current language: "SAFETY" in English,
+/// "SAFETY_zh-Hans" or "SAFETY_zh-Hant" in Chinese.
+- (NSString *)documentNameForResource:(NSString *)resource;
 - (NSString *)localizedStringForKey:(NSString *)key fallback:(NSString *)fallback;
 - (NSString *)formattedByteCount:(unsigned long long)byteCount;
 /// `date` in the given styles, in the app's language rather than the system's.

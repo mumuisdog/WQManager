@@ -1,0 +1,3 @@
+"NSLocalNetworkUsageDescription" = "在同一個 Wi‑Fi 網路上分享所選的檔案並接收備份。";
+"NSCameraUsageDescription" = "掃描其他裝置上的 HDmanager 備份傳輸碼。";
+"NSFaceIDUsageDescription" = "打開加密備份前，確認是你本人。";

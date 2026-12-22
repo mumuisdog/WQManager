@@ -10,13 +10,16 @@
 
 static NSString *WQMHistoryLocalizedScope(NSString *scope)
 {
-    if ([scope isEqualToString:@"快速备份"] || [scope isEqualToString:@"Quick Backup"]) {
+    if ([scope isEqualToString:@"快速备份"] || [scope isEqualToString:@"快速備份"] ||
+        [scope isEqualToString:@"Quick Backup"]) {
         return WQML(@"QUICK_BACKUP", @"快速备份");
     }
-    if ([scope isEqualToString:@"完整备份"] || [scope isEqualToString:@"Full Backup"]) {
+    if ([scope isEqualToString:@"完整备份"] || [scope isEqualToString:@"完整備份"] ||
+        [scope isEqualToString:@"Full Backup"]) {
         return WQML(@"FULL_BACKUP", @"完整备份");
     }
-    if ([scope isEqualToString:@"自定义"] || [scope isEqualToString:@"Custom Backup"]) {
+    if ([scope isEqualToString:@"自定义"] || [scope isEqualToString:@"自訂備份"] ||
+        [scope isEqualToString:@"Custom Backup"]) {
         return WQML(@"CUSTOM_BACKUP", @"自定义备份");
     }
     if ([scope isEqualToString:@"Library/Caches、tmp"] ||

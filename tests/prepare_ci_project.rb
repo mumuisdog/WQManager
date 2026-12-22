@@ -16,7 +16,7 @@ source = File.read(File.join(root, 'WQManager/WQManager.xcodeproj/project.xcproj
 settings = JSON.parse(source.gsub(/,\s*(?=[}\]])/, ''))
 project = Xcodeproj::Project.new(File.join(destination, 'WQManager.xcodeproj'))
 project.root_object.development_region = settings['localizations']['development']
-project.root_object.known_regions = %w[Base en zh-Hans]
+project.root_object.known_regions = %w[Base en zh-Hans zh-Hant]
 
 def configure(configurations, settings)
   configurations.each do |configuration|

@@ -312,9 +312,7 @@
         return;
     }
 
-    BOOL english = [[WQMLanguageManager sharedManager].languageCode isEqualToString:[WQMLanguageManager english]];
-    NSString *resource = @"THIRD_PARTY_NOTICES";
-    if (!english) resource = [resource stringByAppendingString:@"_zh-Hans"];
+    NSString *resource = [[WQMLanguageManager sharedManager] documentNameForResource:@"THIRD_PARTY_NOTICES"];
     NSString *path = [NSBundle.mainBundle pathForResource:resource ofType:@"md"];
     NSString *text = path ? [NSString stringWithContentsOfFile:path encoding:NSUTF8StringEncoding error:nil] : nil;
     if (!text.length) text = WQML(@"DOC_NOT_FOUND", @"文档资源未找到。");

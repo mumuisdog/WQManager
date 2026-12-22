@@ -1,0 +1,65 @@
+name: Build IPAs
+on:
+  workflow_dispatch:
+  push:
+    branches: [zh-hant]
+permissions:
+  contents: read
+concurrency:
+  group: build-ipa-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  ipa:
+    runs-on: macos-26
+    timeout-minutes: 40
+    env:
+      # ldid writes it into HD Manager's entitlements; the value of the published IPA, so an update keeps its keychain items.
+      TEAM_ID: 7CWD652HZ9
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select newest installed Xcode
+        run: |
+          python3 - <<'PY'
+          import glob, plistlib, subprocess
+          apps = []
+          for path in glob.glob('/Applications/Xcode*.app'):
+              with open(path + '/Contents/Info.plist', 'rb') as file:
+                  version = plistlib.load(file)['CFBundleShortVersionString']
+              try:
+                  apps.append((tuple(int(value) for value in version.split('.')), path))
+              except ValueError:
+                  continue
+          version, path = max(apps)
+          print('Xcode', version, path)
+          subprocess.run(['sudo', 'xcode-select', '-s', path + '/Contents/Developer'], check=True)
+          PY
+      - name: Tools
+        run: |
+          brew install ldid
+          gem install xcodeproj --version 1.27.0 --no-document --user-install
+      - name: Configuration and localization
+        run: python3 tests/check_project.py
+      - name: Prepare compatible project
+        run: ruby tests/prepare_ci_project.rb "$RUNNER_TEMP/project"
+      - name: Build (Release, unsigned)
+        run: |
+          for app in WQManager HDManager; do
+            xcodebuild -project "$RUNNER_TEMP/project/WQManager.xcodeproj" -scheme "$app" \
+              -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
+              -derivedDataPath "$RUNNER_TEMP/$app" \
+              CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+              DEPLOYMENT_POSTPROCESSING=YES -quiet build
+          done
+      - name: Sign with ldid
+        run: |
+          bash scripts/sign_ldid.sh "$RUNNER_TEMP/WQManager/Build/Products/Release-iphoneos/WQManager.app"
+          HDMANAGER_BUILD_DIR="$RUNNER_TEMP/HDManager/Build/Products/Release-iphoneos" \
+            bash scripts/sign_hdmanager_ldid.sh "$TEAM_ID"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ipa
+          path: dist/*
+      - name: Check the signed IPAs
+        run: |
+          bash scripts/check_release.sh dist/WQManager-0.7.2.ipa
+          WQM_SKIP_TESTS=1 bash scripts/check_release.sh dist/HDmanager-0.7.2.ipa

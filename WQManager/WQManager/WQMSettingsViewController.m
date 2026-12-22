@@ -907,8 +907,7 @@ static UIImage *WQMSettingsAppIcon(NSString *name)
         documentTitle = WQML(@"SAFETY", @"安全说明");
         resource = @"SAFETY";
     }
-    BOOL english = [[WQMLanguageManager sharedManager].languageCode isEqualToString:[WQMLanguageManager english]];
-    if (!english && row != WQMSettingsRowLicense) resource = [resource stringByAppendingString:@"_zh-Hans"];
+    if (row != WQMSettingsRowLicense) resource = [[WQMLanguageManager sharedManager] documentNameForResource:resource];
     NSString *path = [NSBundle.mainBundle pathForResource:resource ofType:@"md"];
     NSString *text = path ? [NSString stringWithContentsOfFile:path encoding:NSUTF8StringEncoding error:nil] : nil;
     if (!text.length && row == WQMSettingsRowDisclaimer) text = [WQMConsentStore disclaimerText];
@@ -1143,6 +1142,11 @@ static UIImage *WQMSettingsAppIcon(NSString *name)
                                              style:UIAlertActionStyleDefault
                                            handler:^(__unused UIAlertAction *action) {
         [[WQMLanguageManager sharedManager] setLanguageCode:[WQMLanguageManager simplifiedChinese]];
+    }]];
+    [sheet addAction:[UIAlertAction actionWithTitle:WQML(@"LANGUAGE_ZH_HANT", @"繁體中文")
+                                             style:UIAlertActionStyleDefault
+                                           handler:^(__unused UIAlertAction *action) {
+        [[WQMLanguageManager sharedManager] setLanguageCode:[WQMLanguageManager traditionalChinese]];
     }]];
     [sheet addAction:[UIAlertAction actionWithTitle:WQML(@"LANGUAGE_EN", @"English")
                                              style:UIAlertActionStyleDefault

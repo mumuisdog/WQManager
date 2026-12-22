@@ -255,9 +255,8 @@ static NSString *const kWQMLegalTermsCell = @"cell";
 {
     [tableView deselectRowAtIndexPath:indexPath animated:YES];
     if (![self isLinkSection:indexPath.section]) return;
-    BOOL english = [[WQMLanguageManager sharedManager].languageCode isEqualToString:[WQMLanguageManager english]];
     if (indexPath.row == 0) {
-        [self openDocument:english ? @"SAFETY" : @"SAFETY_zh-Hans" title:WQML(@"SAFETY", @"安全说明") plain:NO];
+        [self openDocument:[[WQMLanguageManager sharedManager] documentNameForResource:@"SAFETY"] title:WQML(@"SAFETY", @"安全说明") plain:NO];
     } else {
         [self openDocument:@"LICENSE" title:@"GNU GPL v3" plain:YES];
     }
@@ -629,15 +628,16 @@ static NSURL *kWQMLegalTermsURL;
     }];
     configuration.baseForegroundColor = WQMTheme.textPrimaryColor;
     _languageButton.configuration = configuration;
-    _languageButton.accessibilityLabel = english ? @"切换为中文" : @"Switch to English";
+    _languageButton.accessibilityLabel = !english ? @"Switch to English" :
+        [[[WQMLanguageManager sharedManager] alternateLanguageCode] isEqualToString:[WQMLanguageManager traditionalChinese]]
+            ? @"切換為中文" : @"切换为中文";
 }
 
 - (void)switchLanguage
 {
     // The scene rebuilds its root on the change notification, which recreates
     // this screen in the new language.
-    [[WQMLanguageManager sharedManager] setLanguageCode:[self english] ? [WQMLanguageManager simplifiedChinese]
-                                                                       : [WQMLanguageManager english]];
+    [[WQMLanguageManager sharedManager] setLanguageCode:[[WQMLanguageManager sharedManager] alternateLanguageCode]];
 }
 
 - (BOOL)english

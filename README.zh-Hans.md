@@ -174,7 +174,7 @@ WQManager 围绕三条工作流设计：
 
 ### 界面
 
-- 简体中文 / English，可在设置中切换，默认简体中文。
+- 简体中文 / 繁體中文 / English，可在设置中切换；未选择时，系统为繁体中文则用繁体，否则用简体。
 - 高对比度、支持动态字体（Dynamic Type）与辅助功能大字号。
 - 内置法律确认页、安全说明与第三方致谢页。
 
@@ -487,7 +487,7 @@ WQManager/
     WQMHistoryViewController.m   分组操作记录
     WQMSettingsViewController.m  设置、许可、致谢
     WQMCreditsViewController.m   第三方致谢（含头像）
-    Base.lproj/, zh-Hans.lproj/, en.lproj/   界面与文案
+    Base.lproj/, zh-Hans.lproj/, zh-Hant.lproj/, en.lproj/   界面与文案
     HD/                          只属于 HD Manager：Info.plist、entitlements、文档、图片
   WQManagerShare/                分享扩展（.wqbackup 收件箱）
 tests/run_tests.sh               可移植的安全测试

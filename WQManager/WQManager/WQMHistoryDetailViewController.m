@@ -81,13 +81,16 @@ static NSString *WQMDetailKindSymbol(WQMOperationKind kind)
 static NSString *WQMDetailLocalizedScope(NSString *scope)
 {
     if (!scope.length) return @"";
-    if ([scope isEqualToString:@"快速备份"] || [scope isEqualToString:@"Quick Backup"]) {
+    if ([scope isEqualToString:@"快速备份"] || [scope isEqualToString:@"快速備份"] ||
+        [scope isEqualToString:@"Quick Backup"]) {
         return WQML(@"QUICK_BACKUP", @"快速备份");
     }
-    if ([scope isEqualToString:@"完整备份"] || [scope isEqualToString:@"Full Backup"]) {
+    if ([scope isEqualToString:@"完整备份"] || [scope isEqualToString:@"完整備份"] ||
+        [scope isEqualToString:@"Full Backup"]) {
         return WQML(@"FULL_BACKUP", @"完整备份");
     }
-    if ([scope isEqualToString:@"自定义"] || [scope isEqualToString:@"Custom Backup"]) {
+    if ([scope isEqualToString:@"自定义"] || [scope isEqualToString:@"自訂備份"] ||
+        [scope isEqualToString:@"Custom Backup"]) {
         return WQML(@"CUSTOM_BACKUP", @"自定义备份");
     }
     if ([scope isEqualToString:@"Library/Caches、tmp"] ||
@@ -103,22 +106,31 @@ static NSString *WQMDetailLocalizedMessage(NSString *message)
     if (!message.length) return @"";
     NSDictionary<NSString *, NSString *> *translations = @{
         @"缓存已清理": @"CLEAN_SUCCESS_MESSAGE",
+        @"已清理快取": @"CLEAN_SUCCESS_MESSAGE",
         @"Cache cleaned": @"CLEAN_SUCCESS_MESSAGE",
         @"部分缓存未能删除": @"CLEAN_PARTIAL_MESSAGE",
+        @"部分快取無法刪除": @"CLEAN_PARTIAL_MESSAGE",
         @"Some caches could not be deleted": @"CLEAN_PARTIAL_MESSAGE",
         @"导出失败": @"ARCHIVE_EXPORT_FAILED",
+        @"輸出失敗": @"ARCHIVE_EXPORT_FAILED",
         @"Export failed": @"ARCHIVE_EXPORT_FAILED",
         @"备份包已生成": @"ARCHIVE_EXPORTED",
+        @"已製作備份套件": @"ARCHIVE_EXPORTED",
         @"Backup package created": @"ARCHIVE_EXPORTED",
         @"导入失败": @"ARCHIVE_IMPORT_FAILED",
+        @"輸入失敗": @"ARCHIVE_IMPORT_FAILED",
         @"Import failed": @"ARCHIVE_IMPORT_FAILED",
         @"备份已导入": @"ARCHIVE_IMPORTED",
+        @"已輸入備份": @"ARCHIVE_IMPORTED",
         @"Backup imported": @"ARCHIVE_IMPORTED",
         @"删除备份失败": @"ARCHIVE_DELETE_FAILED",
+        @"無法刪除備份": @"ARCHIVE_DELETE_FAILED",
         @"Could not delete backup": @"ARCHIVE_DELETE_FAILED",
         @"备份已删除": @"ARCHIVE_DELETED",
+        @"已刪除備份": @"ARCHIVE_DELETED",
         @"Backup deleted": @"ARCHIVE_DELETED",
         @"上次运行在操作完成前结束": @"OPERATION_INTERRUPTED_PREVIOUS",
+        @"上次執行在操作完成前已結束": @"OPERATION_INTERRUPTED_PREVIOUS",
         @"The previous run ended before the operation completed": @"OPERATION_INTERRUPTED_PREVIOUS",
     };
     NSString *key = translations[message];

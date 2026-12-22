@@ -3,6 +3,26 @@
 
 NSNotificationName const WQMLanguageDidChangeNotification = @"WQMLanguageDidChangeNotification";
 static NSString *const kWQMLanguagePreference = @"WQManagerLanguage";
+static NSString *const kWQMLastChinesePreference = @"WQManagerLastChineseLanguage";
+
+/// Traditional when it is the system's first language, else Simplified.
+static NSString *WQMSystemChinese(void)
+{
+    NSString *first = NSLocale.preferredLanguages.firstObject;
+    for (NSString *prefix in @[@"zh-Hant", @"zh-TW", @"zh-HK", @"zh-MO"]) {
+        if ([first hasPrefix:prefix]) return WQMLanguageManager.traditionalChinese;
+    }
+    return WQMLanguageManager.simplifiedChinese;
+}
+
+/// The supported code for `code`; anything unknown is Simplified Chinese.
+static NSString *WQMNormalizedLanguage(NSString *code)
+{
+    for (NSString *supported in @[WQMLanguageManager.english, WQMLanguageManager.traditionalChinese]) {
+        if ([code isEqualToString:supported]) return supported;
+    }
+    return WQMLanguageManager.simplifiedChinese;
+}
 
 @interface WQMLanguageManager () {
     NSBundle *_localizationBundle;
@@ -25,6 +45,7 @@ static NSString *const kWQMLanguagePreference = @"WQManagerLanguage";
 }
 
 + (NSString *)simplifiedChinese { return @"zh-Hans"; }
++ (NSString *)traditionalChinese { return @"zh-Hant"; }
 + (NSString *)english { return @"en"; }
 
 - (instancetype)init
@@ -32,8 +53,7 @@ static NSString *const kWQMLanguagePreference = @"WQManagerLanguage";
     self = [super init];
     if (self) {
         NSString *saved = [NSUserDefaults.standardUserDefaults stringForKey:kWQMLanguagePreference];
-        _languageCode = [saved isEqualToString:self.class.english]
-            ? self.class.english : self.class.simplifiedChinese;
+        _languageCode = saved ? WQMNormalizedLanguage(saved) : WQMSystemChinese();
         _locale = [NSLocale localeWithLocaleIdentifier:_languageCode];
         NSString *path = [NSBundle.mainBundle pathForResource:_languageCode ofType:@"lproj"];
         _localizationBundle = path ? [NSBundle bundleWithPath:path] : nil;
@@ -43,9 +63,11 @@ static NSString *const kWQMLanguagePreference = @"WQManagerLanguage";
 
 - (void)setLanguageCode:(NSString *)languageCode
 {
-    NSString *normalized = [languageCode isEqualToString:self.class.english]
-        ? self.class.english : self.class.simplifiedChinese;
+    NSString *normalized = WQMNormalizedLanguage(languageCode);
     if ([_languageCode isEqualToString:normalized]) return;
+    // Remember the Chinese in use, for the welcome screen's switch back from English.
+    NSString *chinese = [normalized isEqualToString:self.class.english] ? _languageCode : normalized;
+    [NSUserDefaults.standardUserDefaults setObject:chinese forKey:kWQMLastChinesePreference];
     _languageCode = [normalized copy];
     _locale = [NSLocale localeWithLocaleIdentifier:_languageCode];
     NSString *path = [NSBundle.mainBundle pathForResource:_languageCode ofType:@"lproj"];
@@ -55,6 +77,19 @@ static NSString *const kWQMLanguagePreference = @"WQManagerLanguage";
     dispatch_async(dispatch_get_main_queue(), ^{
         [[NSNotificationCenter defaultCenter] postNotificationName:WQMLanguageDidChangeNotification object:nil];
     });
+}
+
+- (NSString *)alternateLanguageCode
+{
+    if (![_languageCode isEqualToString:self.class.english]) return self.class.english;
+    NSString *last = [NSUserDefaults.standardUserDefaults stringForKey:kWQMLastChinesePreference];
+    return last ? WQMNormalizedLanguage(last) : WQMSystemChinese();
+}
+
+- (NSString *)documentNameForResource:(NSString *)resource
+{
+    return [_languageCode isEqualToString:self.class.english]
+        ? resource : [resource stringByAppendingFormat:@"_%@", _languageCode];
 }
 
 /// Text that names the app says {APP}; WQManager and HD Manager share the strings.

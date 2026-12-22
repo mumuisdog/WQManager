@@ -186,16 +186,21 @@ echo "==> required resources ($(basename "$APP"))"
 REQUIRED_RESOURCES=(
   "DISCLAIMER.md"
   "DISCLAIMER_zh-Hans.md"
+  "DISCLAIMER_zh-Hant.md"
   "SAFETY.md"
   "SAFETY_zh-Hans.md"
+  "SAFETY_zh-Hant.md"
   "THIRD_PARTY_NOTICES.md"
   "THIRD_PARTY_NOTICES_zh-Hans.md"
+  "THIRD_PARTY_NOTICES_zh-Hant.md"
   "LICENSE.md"
   "Assets.car"
   "en.lproj/Localizable.strings"
   "zh-Hans.lproj/Localizable.strings"
+  "zh-Hant.lproj/Localizable.strings"
   "en.lproj/InfoPlist.strings"
   "zh-Hans.lproj/InfoPlist.strings"
+  "zh-Hant.lproj/InfoPlist.strings"
 )
 MISSING_RESOURCES=0
 for RES in "${REQUIRED_RESOURCES[@]}"; do

@@ -94,6 +94,7 @@
 "SETTINGS_APP" = "应用";
 "LANGUAGE" = "语言";
 "LANGUAGE_ZH" = "简体中文";
+"LANGUAGE_ZH_HANT" = "繁體中文";
 "LANGUAGE_EN" = "English";
 "VERSION" = "版本";
 "APP_INDEX" = "App 索引";
@@ -2153,3 +2154,10 @@
 "BACKUP_CANCELLED_MESSAGE" = "备份已取消";
 "BACKUP_FLOW_CANCEL" = "取消备份";
 "CANCELLING" = "正在取消…";
+"HOTDOG_NO_CARRIER" = "没有可用的 FileProvider 载体；请在“文件”App 的“我的 iPhone”里选择一个文件夹（hotd0g Local Setup）";
+"HOTDOG_NO_CARRIER_BOOKMARK" = "没有可用的 FileProvider 载体，且当前 iOS 版本拒绝普通书签路径；请在“文件”App 的“我的 iPhone”里选择一个文件夹（hotd0g Local Setup）";
+"HOTDOG_NO_IDENTITY" = "Siri Shortcuts 服务（hotd0g 经它访问）只响应能识别身份的应用，但 HDManager 的签名里既没有 application-identifier，也没有 signing identifier。请换一种工具重新签名。";
+"HOTDOG_SIGNED_AS_OTHER" = "Siri Shortcuts 服务只响应已安装的应用。签名里的身份是 \"%@\"，但 HDManager 安装后的 bundle id 是 \"%@\"。请让签名工具把两者保持一致。";
+"HOTDOG_IDENTIFIED_AS_OTHER" = "Siri Shortcuts 服务只响应已安装的应用。它按签名把 HDManager 识别为 \"%@\"，但实际安装的 bundle id 是 \"%@\"。请重新签名，让 application-identifier 与 bundle id 保持一致。";
+"HOTDOG_NO_APPLICATION_IDENTIFIER" = "Siri Shortcuts 服务切断了连接，而这份安装的签名没有 application-identifier（至少 iOS 16/17 需要它）。请用带正确 application-identifier 的签名重新安装。";
+"HOTDOG_NOT_REGISTERED" = "Siri Shortcuts 服务只响应 iOS 已注册的应用，但系统里还没有 HDManager (%@) 的记录。请重启设备。";

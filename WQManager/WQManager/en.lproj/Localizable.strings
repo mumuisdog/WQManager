@@ -94,6 +94,7 @@
 "SETTINGS_APP" = "Application";
 "LANGUAGE" = "Language";
 "LANGUAGE_ZH" = "简体中文";
+"LANGUAGE_ZH_HANT" = "繁體中文";
 "LANGUAGE_EN" = "English";
 "VERSION" = "Version";
 "APP_INDEX" = "App Index";
@@ -2153,3 +2154,10 @@
 "BACKUP_CANCELLED_MESSAGE" = "Backup cancelled";
 "BACKUP_FLOW_CANCEL" = "Cancel Backup";
 "CANCELLING" = "Cancelling…";
+"HOTDOG_NO_CARRIER" = "No FileProvider carrier is available. In the Files app, choose a folder under On My iPhone (hotd0g Local Setup)";
+"HOTDOG_NO_CARRIER_BOOKMARK" = "No FileProvider carrier is available and this version of iOS refuses plain path bookmarks. In the Files app, choose a folder under On My iPhone (hotd0g Local Setup)";
+"HOTDOG_NO_IDENTITY" = "The Siri Shortcuts service, which hotd0g goes through, only answers apps it can identify, but HDManager's signature has neither an application-identifier nor a signing identifier. Sign it again with another tool.";
+"HOTDOG_SIGNED_AS_OTHER" = "The Siri Shortcuts service only answers installed apps. The signature says \"%@\", but HDManager is installed with the bundle ID \"%@\". Make the signing tool keep the two the same.";
+"HOTDOG_IDENTIFIED_AS_OTHER" = "The Siri Shortcuts service only answers installed apps. It identifies HDManager as \"%@\" from its signature, but the installed bundle ID is \"%@\". Sign it again so that application-identifier matches the bundle ID.";
+"HOTDOG_NO_APPLICATION_IDENTIFIER" = "The Siri Shortcuts service cut the connection, and this install's signature has no application-identifier (iOS 16 and 17 at least need it). Install it again with a signature that has the right application-identifier.";
+"HOTDOG_NOT_REGISTERED" = "The Siri Shortcuts service only answers apps registered with iOS, but there is no record of HDManager (%@) yet. Restart the device.";

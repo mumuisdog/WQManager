@@ -80,6 +80,27 @@ static NSString *const kWQMAcceptedDisclaimerVersion = @"WQMAcceptedDisclaimerVe
             ]],
         ];
     }
+    if (self.traditionalChinese) {
+        return @[
+            [WQMDisclaimerSection kind:WQMDisclaimerSectionKindWarning title:nil items:@[
+                WQM_APP_NAME @" 是實驗性開放原始碼軟體，可讀取、拷貝、修改、取代或刪除 App 資料，**可能造成資料遺失**。",
+                @"因使用本軟體造成的資料遺失、帳號問題、App 故障或其他損失，**由你自行負責**。",
+            ]],
+            [WQMDisclaimerSection kind:WQMDisclaimerSectionKindUserDuty title:@"你需要做的" items:@[
+                @"請先為重要資料**保留獨立備份**。",
+                @"備份、回復、取代與清理時，**完全關閉目標 App**。",
+                @"清理、取代或回復前，**檢查所選項目與確認訊息**。",
+                @"將多個 App 共享的資料（App Group）移到垃圾桶，**會影響所有共享的 App**。",
+            ]],
+            [WQMDisclaimerSection kind:WQMDisclaimerSectionKindLimitation title:WQM_APP_NAME @" 的限制" items:@[
+                @"成功回復**不代表能取回**登入狀態、購買項目、鑰匙圈（儲存的密碼）或多個 App 共享的資料（App Group）。",
+                @"系統資料、系統快取、當機報告與鑰匙圈**不在處理範圍內**。",
+            ]],
+            [WQMDisclaimerSection kind:WQMDisclaimerSectionKindNote title:nil items:@[
+                WQM_APP_NAME @" 與 Apple 或所管理 App 的開發者無關。",
+            ]],
+        ];
+    }
     return @[
         [WQMDisclaimerSection kind:WQMDisclaimerSectionKindWarning title:nil items:@[
             WQM_APP_NAME @" 是实验性开源软件，可以读取、复制、修改、替换或删除 App 数据，**操作可能导致数据丢失**。",
@@ -104,6 +125,11 @@ static NSString *const kWQMAcceptedDisclaimerVersion = @"WQMAcceptedDisclaimerVe
 + (BOOL)english
 {
     return [[WQMLanguageManager sharedManager].languageCode isEqualToString:[WQMLanguageManager english]];
+}
+
++ (BOOL)traditionalChinese
+{
+    return [[WQMLanguageManager sharedManager].languageCode isEqualToString:[WQMLanguageManager traditionalChinese]];
 }
 
 + (NSArray<WQMDisclaimerPoint *> *)disclaimerPoints
@@ -131,6 +157,31 @@ static NSString *const kWQMAcceptedDisclaimerVersion = @"WQMAcceptedDisclaimerVe
             [WQMDisclaimerPoint symbol:@"key" tone:WQMDisclaimerPointTonePurple
                                  title:@"Some things can't come back"
                                 detail:@"A restore does not bring back login state, purchases, the Keychain (saved passwords), or App Group data."],
+        ];
+    }
+    if (self.traditionalChinese) {
+        return @[
+            [WQMDisclaimerPoint symbol:@"exclamationmark.triangle" tone:WQMDisclaimerPointToneRed
+                                 title:@"可能會遺失資料"
+                                detail:WQM_APP_NAME @" 是實驗性開放原始碼軟體，會讀寫、取代或刪除 App 資料。"],
+            [WQMDisclaimerPoint symbol:@"person.crop.circle.badge.checkmark" tone:WQMDisclaimerPointToneOrange
+                                 title:@"你需自行負責"
+                                detail:@"因使用而造成的資料遺失、帳號問題、App 故障或其他損失。"],
+            [WQMDisclaimerPoint symbol:@"archivebox" tone:WQMDisclaimerPointToneBlue
+                                 title:@"保留自己的備份"
+                                detail:@"請先以其他方式備份重要資料。"],
+            [WQMDisclaimerPoint symbol:@"xmark.app" tone:WQMDisclaimerPointToneIndigo
+                                 title:@"請先關閉目標 App"
+                                detail:@"備份、回復、取代或清理時，App 不能在執行中。"],
+            [WQMDisclaimerPoint symbol:@"checklist" tone:WQMDisclaimerPointToneGreen
+                                 title:@"確認前先檢查"
+                                detail:@"清理、取代或回復前，請檢查所選項目與訊息。"],
+            [WQMDisclaimerPoint symbol:@"square.stack.3d.up" tone:WQMDisclaimerPointToneTeal
+                                 title:@"共享資料會受影響"
+                                detail:@"將多個 App 共享的資料（App Group）移到垃圾桶，會影響所有共享的 App。"],
+            [WQMDisclaimerPoint symbol:@"key" tone:WQMDisclaimerPointTonePurple
+                                 title:@"部分內容無法回復"
+                                detail:@"登入狀態、購買項目、鑰匙圈（儲存的密碼）與 App Group 資料無法取回。"],
         ];
     }
     return @[
@@ -162,6 +213,9 @@ static NSString *const kWQMAcceptedDisclaimerVersion = @"WQMAcceptedDisclaimerVe
 {
     if (self.english) {
         return @"System data, system caches, crash reports, and the Keychain are out of scope. " WQM_APP_NAME @" is not affiliated with Apple or the developers of the apps it manages.";
+    }
+    if (self.traditionalChinese) {
+        return @"系統資料、系統快取、當機報告與鑰匙圈不在處理範圍內。" WQM_APP_NAME @" 與 Apple 或所管理 App 的開發者無關。";
     }
     return @"系统数据、系统缓存、崩溃日志和钥匙串不在处理范围内。" WQM_APP_NAME @" 与 Apple 及被管理的 App 开发者无关联。";
 }

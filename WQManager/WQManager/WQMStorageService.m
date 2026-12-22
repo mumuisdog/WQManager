@@ -10,6 +10,7 @@ static NSString *gWQMStorageTemporaryRoot;
 BOOL WQMStorageReasonIsSafetyBackup(NSString *reason)
 {
     return [reason isEqualToString:@"恢复前自动安全备份"] ||
+           [reason isEqualToString:@"回復前自動安全備份"] ||
            [reason isEqualToString:@"Automatic safety backup before restore"];
 }
 

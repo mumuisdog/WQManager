@@ -10,6 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'WQManager' / 'WQManager'
 SHARE = ROOT / 'WQManager' / 'WQManagerShare'
 HD = SOURCE / 'HD'
+CHINESE = ('zh-Hans', 'zh-Hant')
+LANGUAGES = ('en', *CHINESE)
 
 def run(*args):
     subprocess.run(args, cwd=ROOT, check=True)
@@ -23,13 +25,14 @@ run('ruby', '-c', 'tests/prepare_ci_project.rb')
 for path in (ROOT / 'tests').rglob('*.py'):
     compile(path.read_text(), str(path), 'exec')
 strings = {}
-for language in ('en', 'zh-Hans'):
+for language in LANGUAGES:
     path = SOURCE / f'{language}.lproj' / 'Localizable.strings'
     run('plutil', '-lint', str(path))
     keys = re.findall(r'^\s*"((?:[^"\\]|\\.)*)"\s*=', path.read_text(), re.M)
     assert len(keys) == len(set(keys)), f'duplicate keys: {language}'
     strings[language] = set(keys)
-assert strings['en'] == strings['zh-Hans'], f'localization mismatch: {strings["en"] ^ strings["zh-Hans"]}'
+for language in CHINESE:
+    assert strings['en'] == strings[language], f'localization mismatch: {language}: {strings["en"] ^ strings[language]}'
 for folder in (SOURCE, HD, SHARE):
     for path in list(folder.glob('*.plist')) + list(folder.glob('*.entitlements')):
         run('plutil', '-lint', str(path))
@@ -38,22 +41,24 @@ used = set()
 for path in SOURCE.glob('*.[mh]'):
     used.update(re.findall(r'WQML\(\s*@"([A-Z0-9_]+)"', path.read_text()))
 assert used <= strings['en'], f'missing localization keys: {sorted(used - strings["en"])}'
-for language in ('en', 'zh-Hans'):
+for language in LANGUAGES:
     data = subprocess.check_output(['plutil', '-convert', 'json', '-o', '-', str(SOURCE / f'{language}.lproj/Localizable.strings')])
     strings[language] = json.loads(data)
 for key in used:
     pattern = r'%(?:\d+\$)?(?:[-+0 #]*\d*(?:\.\d+)?)?(?:hh|ll|h|l|z|t|j)?[@diuoxXfFeEgGcCsSpaA]'
     # A literal "%%" is not a placeholder; drop it first, or "%% of" reads as a "% o".
     specifiers = lambda text: re.findall(pattern, text.replace('%%', ''))
-    assert specifiers(strings['en'][key]) == specifiers(strings['zh-Hans'][key]), f'format mismatch: {key}'
+    for language in CHINESE:
+        assert specifiers(strings['en'][key]) == specifiers(strings[language][key]), f'format mismatch: {language}: {key}'
 
 # The share extension's own strings.
 share_strings = {}
-for language in ('en', 'zh-Hans'):
+for language in LANGUAGES:
     path = SHARE / f'{language}.lproj/Localizable.strings'
     run('plutil', '-lint', str(path))
     share_strings[language] = json.loads(subprocess.check_output(['plutil', '-convert', 'json', '-o', '-', str(path)]))
-assert set(share_strings['en']) == set(share_strings['zh-Hans']), 'share extension localization mismatch'
+for language in CHINESE:
+    assert set(share_strings['en']) == set(share_strings[language]), f'share extension localization mismatch: {language}'
 share_used = set(re.findall(r'NSLocalizedString\(@"([A-Z0-9_]+)"', (SHARE / 'ShareViewController.m').read_text()))
 assert share_used <= set(share_strings['en']), f'missing share keys: {sorted(share_used - set(share_strings["en"]))}'
 
@@ -145,7 +150,7 @@ assert 'WQManager/WQManager/HD/HDManager.entitlements' in sign_script and 'HDMan
 # "WQManager Backups" is a folder on disk and keeps its name; two lines name the
 # original WQManager on purpose.
 historical = {'MIGRATION_LEGACY_BODY', 'CREDITS_ROLE_WORSE_QUERY'}
-for language in ('en', 'zh-Hans'):
+for language in LANGUAGES:
     named = {key for key, value in strings[language].items()
              if re.search(r'WQManager(?! Backups)', value) and key not in historical}
     assert not named, f'{language}: write {{APP}} instead of the app name: {sorted(named)}'
