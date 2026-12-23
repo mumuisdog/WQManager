@@ -7,6 +7,15 @@ semantic versioning once it reaches 1.0.
 This file covers WQManager. HD Manager, built from the same project, keeps its
 own log in [docs/hd/CHANGELOG.md](docs/hd/CHANGELOG.md).
 
+## [0.7.3] — 2026-12-23
+
+### 修复
+
+- 备份和恢复校验无法创建目录枚举器时返回错误，不再把枚举失败当成空目录。
+- 恢复写入失败后，自动回滚前再次核对目标容器和 App 运行状态。若目标正在运行，或状态未知且用户未确认关闭，保留恢复日志和安全备份，待关闭 App 后再修复。
+- 读取目录和校验文件遇到权限错误时重试授权。
+- 完整查找后未找到名称库的结果缓存一天，手动刷新可立即重试。共享容器列表在后台解析名称，滚动时不再同步查库。
+
 ## [0.7.2] — 2026-12-22
 
 ### 新增

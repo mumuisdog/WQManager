@@ -531,6 +531,15 @@ BOOL wq_grant(NSString *path)
     return wq_grant_with_diagnostics(path, NULL, NULL);
 }
 
+// Optional hook used by the shared tree helpers in WQAppsSupport.h. The
+// helpers are also compiled into the macOS fixtures, where WQAccess.m is not
+// linked; dlsym keeps that build valid without changing their signatures.
+__attribute__((used, visibility("default")))
+BOOL WQAppsSupportRequestAccess(NSString *path)
+{
+    return path.length ? wq_grant(path) : NO;
+}
+
 #ifdef HD_MANAGER
 // hotd0g is the preferred backend in the HDManager target. Every grant is one
 // bookmark resolve against siriactionsd.
@@ -1617,13 +1626,17 @@ static NSString *wq_scan_for_ls_store(fsid_t fsid, int64_t maxInode, qos_class_t
     return found;
 }
 
-NSString *wq_locate_ls_store(void)
+NSString *wq_locate_ls_store(BOOL *completed)
 {
+    *completed = NO;
     struct statfs sfs = {0};
     if (statfs("/private/var/mobile", &sfs) != 0 && statfs("/private/var", &sfs) != 0) return nil;
     int64_t maxInode = wq_volume_max_inode(sfs.f_fsid, NULL);
     if (maxInode <= 0) return nil;
-    return wq_scan_for_ls_store(sfs.f_fsid, maxInode, QOS_CLASS_USER_INITIATED, nil, NULL, NULL);
+    BOOL timedOut = NO;
+    NSString *path = wq_scan_for_ls_store(sfs.f_fsid, maxInode, QOS_CLASS_USER_INITIATED, nil, NULL, &timedOut);
+    *completed = !timedOut;
+    return path;
 }
 
 // The LaunchServices database keeps containers of earlier installs that no

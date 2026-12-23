@@ -61,5 +61,7 @@ jobs:
           path: dist/*
       - name: Check the signed IPAs
         run: |
-          bash scripts/check_release.sh dist/WQManager-0.7.2.ipa
-          WQM_SKIP_TESTS=1 bash scripts/check_release.sh dist/HDmanager-0.7.2.ipa
+          for ipa in "$PWD"/dist/*.ipa; do bash scripts/check_release.sh "$ipa"; done
+        env:
+          # Packaging only: the portable tests belong to checks.yml and take many minutes here.
+          WQM_SKIP_TESTS: 1
